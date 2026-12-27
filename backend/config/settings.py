@@ -1,4 +1,3 @@
-
 """
 Django settings for ApnaEvents.
 """
@@ -9,6 +8,7 @@ from datetime import timedelta
 from corsheaders.defaults import default_headers
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 # ==============================
 # SECURITY SETTINGS
@@ -26,12 +26,13 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
 ]
 
+
 # ==============================
 # INSTALLED APPLICATIONS
 # ==============================
 
 INSTALLED_APPS = [
-    # Django applications
+    # Default Django applications
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -47,6 +48,7 @@ INSTALLED_APPS = [
     # Custom applications
     "events",
 ]
+
 
 # ==============================
 # MIDDLEWARE
@@ -64,6 +66,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
+
 
 # ==============================
 # TEMPLATES
@@ -86,6 +89,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+
 # ==============================
 # POSTGRESQL DATABASE
 # ==============================
@@ -104,6 +108,7 @@ DATABASES = {
     }
 }
 
+
 # ==============================
 # DJANGO REST FRAMEWORK
 # ==============================
@@ -118,16 +123,6 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
-# ==============================
-# SWAGGER / OPENAPI SETTINGS
-# ==============================
-
-SPECTACULAR_SETTINGS = {
-    "TITLE": "ApnaEvents API",
-    "DESCRIPTION": "API documentation for ApnaEvents Event Booking and Management System.",
-    "VERSION": "1.0.0",
-    "SERVE_INCLUDE_SCHEMA": False,
-}
 
 # ==============================
 # JWT SETTINGS
@@ -138,6 +133,7 @@ SIMPLE_JWT = {
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
 
 # ==============================
 # PASSWORD VALIDATION
@@ -158,15 +154,18 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
 # ==============================
 # LANGUAGE AND TIMEZONE
 # ==============================
 
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
 USE_TZ = True
+
 
 # ==============================
 # STATIC FILES
@@ -174,17 +173,20 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
+
 # ==============================
 # EMAIL SETTINGS
 # ==============================
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
+
 # ==============================
 # DEFAULT PRIMARY KEY
 # ==============================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
 
 # ==============================
 # CORS CONFIGURATION
@@ -207,6 +209,7 @@ CORS_ALLOW_METHODS = [
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "authorization",
 ]
+
 
 # ==============================
 # CSRF CONFIGURATION
