@@ -1,0 +1,29 @@
+
+# Ignore Python virtual environment (do not upload installed packages)
+backend/venv/
+venv/
+
+# Ignore Python cache files generated automatically
+__pycache__/
+*.py[cod]
+
+# Ignore environment files containing passwords and secret keys
+.env
+.env.*
+!.env.example
+
+# Ignore Django database and collected static files
+backend/db.sqlite3
+staticfiles/
+
+# Ignore React dependencies (can be installed using npm install)
+frontend/node_modules*/
+
+# Ignore React production build files
+frontend/dist/
+
+# Ignore log files
+*.log
+
+# Ignore VS Code workspace settings
+.vscode/

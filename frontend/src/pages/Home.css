@@ -1,0 +1,88 @@
+
+.home {
+  min-height: calc(100vh - 75px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  /* Online concert background image */
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.40),
+      rgba(0, 0, 0, 0.50)
+    ),
+    url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=85");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.home-content {
+  max-width: 850px;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.home-tag {
+  display: inline-block;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.home-content h1 {
+  font-size: 55px;
+  margin-bottom: 22px;
+  line-height: 1.3;
+}
+
+.home-content h1 span {
+  display: block;
+  color: #e9b7ff;
+  font-size: 65px;
+}
+
+.home-content p {
+  font-size: 21px;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 16px 38px;
+  background: linear-gradient(135deg, #6545ed, #a13cf5);
+  color: white;
+  text-decoration: none;
+  border-radius: 35px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+@media (max-width: 600px) {
+  .home-content h1 {
+    font-size: 35px;
+  }
+
+  .home-content h1 span {
+    font-size: 43px;
+  }
+
+  .home-content p {
+    font-size: 17px;
+  }
+}
