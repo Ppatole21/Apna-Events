@@ -55,6 +55,7 @@
   color: #30145e;
 }
 
+/* Refresh button */
 .refresh-btn {
   background: #7138d8;
   color: white;
@@ -219,6 +220,7 @@
   color: #c93636;
   background: #ffe8e8;
   padding: 15px;
+  border-radius: 9px;
   border-radius: 9px;
 }
 

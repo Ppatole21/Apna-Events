@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
+import "./MyBookings.css";
 
 function MyBookings() {
   const [bookings, setBookings] = useState([]);
@@ -46,6 +47,7 @@ function MyBookings() {
       setBookings(
         Array.isArray(data) ? data : data.results || []
       );
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -83,7 +85,9 @@ function MyBookings() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || data.detail || "Unable to cancel booking.");
+        throw new Error(
+          data.error || data.detail || "Unable to cancel booking."
+        );
       }
 
       alert("Booking cancelled successfully!");
@@ -94,70 +98,141 @@ function MyBookings() {
     }
   };
 
-  // Load bookings when the page opens
+  // Load bookings when page opens
   useEffect(() => {
     fetchBookings();
   }, [fetchBookings]);
 
   return (
-    <div className="my-bookings">
-      <h1>My Bookings 🎟️</h1>
+    <div className="my-bookings-page">
 
-      <button onClick={fetchBookings} disabled={loading}>
-        {loading ? "Loading..." : "Refresh Bookings"}
-      </button>
+      {/* Page heading */}
+      <div className="bookings-heading">
+        <span className="bookings-tag">YOUR EVENTS</span>
+        <h1>My Bookings 🎟️</h1>
+        <p>Manage your tickets and keep track of your events.</p>
+      </div>
 
-      {loading && <p>Loading your bookings...</p>}
+      <div className="bookings-container">
 
-      {error && (
-        <p style={{ color: "red" }}>{error}</p>
-      )}
+        {/* Top bar */}
+        <div className="bookings-topbar">
+          <h2>Booking History</h2>
 
-      {!loading && !error && bookings.length === 0 && (
-        <p>You have no bookings yet.</p>
-      )}
+          <button
+            className="refresh-btn"
+            onClick={fetchBookings}
+            disabled={loading}
+          >
+            {loading ? "Loading..." : "↻ Refresh"}
+          </button>
+        </div>
 
-      {!loading &&
-        !error &&
-        bookings.map((booking) => (
-          <div className="booking-card" key={booking.booking_id}>
-            <h3>{booking.event_title}</h3>
+        {/* Loading message */}
+        {loading && (
+          <p className="booking-message">
+            Loading your bookings...
+          </p>
+        )}
 
+        {/* Error message */}
+        {error && (
+          <p className="booking-error">{error}</p>
+        )}
+
+        {/* Empty bookings */}
+        {!loading && !error && bookings.length === 0 && (
+          <div className="empty-bookings">
+            <div className="empty-icon">🎫</div>
+            <h2>No Bookings Yet!</h2>
             <p>
-              <strong>Booking ID:</strong> {booking.booking_id}
-            </p>
-
-            <p>
-              <strong>Venue:</strong> {booking.event_venue}
-            </p>
-
-            <p>
-              <strong>Tickets:</strong> {booking.quantity}
-            </p>
-
-            <p>
-              <strong>Total Amount:</strong>{" "}
-              ₹{Number(booking.total_price).toLocaleString("en-IN")}
-            </p>
-
-            <p>
-              <strong>Status:</strong> {booking.status}
-            </p>
-
-            {booking.status === "CONFIRMED" && (
-              <button
-                onClick={() => cancelBooking(booking.booking_id)}
-              >
-                Cancel Booking
-              </button>
-            )}
-
-            <p>
-              <strong>Booking Date:</strong>{" "}
-              {new Date(booking.booked_at).toLocaleString("en-IN")}
+              You haven't booked any events yet.
+              Explore events and book your tickets.
             </p>
           </div>
-        ))}
+        )}
+
+        {/* Booking cards */}
+        {!loading && !error && bookings.map((booking) => {
+
+          const status = String(booking.status || "").toLowerCase();
+
+          return (
+            <div
+              className="booking-card"
+              key={booking.booking_id}
+            >
+
+              {/* Card header */}
+              <div className="booking-card-header">
+                <div>
+                  <span className="event-label">
+                    EVENT BOOKING
+                  </span>
+
+                  <h3>
+                    {booking.event_title || "Event"}
+                  </h3>
+                </div>
+
+                <span className={`booking-status ${status}`}>
+                  {booking.status || "Unknown"}
+                </span>
+              </div>
+
+              {/* Booking details */}
+              <div className="booking-details">
+
+                <div>
+                  <span>Booking ID</span>
+                  <strong>{booking.booking_id}</strong>
+                </div>
+
+                <div>
+                  <span>Venue</span>
+                  <strong>{booking.event_venue || "Not available"}</strong>
+                </div>
+
+                <div>
+                  <span>Tickets</span>
+                  <strong>{booking.quantity}</strong>
+                </div>
+
+                <div>
+                  <span>Total Amount</span>
+                  <strong>
+                    ₹{Number(booking.total_price).toLocaleString("en-IN")}
+                  </strong>
+                </div>
+
+              </div>
+
+              {/* Card footer */}
+              <div className="booking-card-footer">
+
+                <small>
+                  Booking Date:{" "}
+                  {booking.booked_at
+                    ? new Date(booking.booked_at).toLocaleString("en-IN")
+                    : "Not available"}
+                </small>
+
+                {booking.status === "CONFIRMED" && (
+                  <button
+                    className="cancel-booking-btn"
+                    onClick={() => cancelBooking(booking.booking_id)}
+                  >
+                    Cancel Booking
+                  </button>
+                )}
+
+              </div>
+
+            </div>
+          );
+        })}
+
+      </div>
     </div>
   );
 }

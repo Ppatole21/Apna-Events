@@ -156,18 +156,21 @@ function Events() {
       event.venue === selectedLocation;
 
     let matchesPrice = true;
-
+    
+    
     if (selectedPrice === "Free") {
-      matchesPrice = price === 0;
-    } else if (selectedPrice === "Under 500") {
-      matchesPrice = price > 0 && price < 500;
-    } else if (selectedPrice === "500-1000") {
-      matchesPrice = price >= 500 && price <= 1000;
-    } else if (selectedPrice === "1000-2000") {
-      matchesPrice = price > 1000 && price <= 2000;
-    } else if (selectedPrice === "Above 2000") {
-      matchesPrice = price > 2000;
-    }
+  matchesPrice = price === 0;
+} else if (selectedPrice === "Under 5,000") {
+  matchesPrice = price > 0 && price < 5000;
+} else if (selectedPrice === "5,000-10,000") {
+  matchesPrice = price >= 5000 && price <= 10000;
+} else if (selectedPrice === "10,000-25,000") {
+  matchesPrice = price > 10000 && price <= 25000;
+} else if (selectedPrice === "25,000-50,000") {
+  matchesPrice = price > 25000 && price <= 50000;
+} else if (selectedPrice === "Above 50,000") {
+  matchesPrice = price > 50000;
+}
 
     return (
       matchesRegion &&
@@ -288,11 +291,12 @@ function Events() {
             onChange={(e) => setSelectedPrice(e.target.value)}
           >
             <option value="All">All</option>
-            <option value="Free">Free</option>
-            <option value="Under 500">Under ₹500</option>
-            <option value="500-1000">₹500 – ₹1,000</option>
-            <option value="1000-2000">₹1,000 – ₹2,000</option>
-            <option value="Above 2000">Above ₹2,000</option>
+<option value="Free">Free</option>
+<option value="Under 5,000">Under ₹5,000</option>
+<option value="5,000-10,000">₹5,000 – ₹10,000</option>
+<option value="10,000-25,000">₹10,000 – ₹25,000</option>
+<option value="25,000-50,000">₹25,000 – ₹50,000</option>
+<option value="Above 50,000">Above ₹50,000</option>
           </select>
         </div>
 
