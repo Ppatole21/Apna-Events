@@ -1,9 +1,11 @@
 # ApnaEvents – Event Booking and Management System
 
 ## About the Project
+
 ApnaEvents is a web-based Event Booking and Management System. It allows users to explore events, book tickets, manage bookings, and cancel bookings. Admins can manage events and monitor bookings through an admin dashboard.
 
 ## Technologies Used
+
 - **Frontend:** React.js, HTML, CSS, JavaScript
 - **Backend:** Python, Django REST Framework
 - **Database:** PostgreSQL
@@ -70,6 +72,7 @@ ApnaEvents is a web-based Event Booking and Management System. It allows users t
 ## How to Run the Project
 
 ### Backend
+
 1. Open the backend folder.
 2. Activate the Python virtual environment.
 3. Install the required packages.
@@ -81,6 +84,7 @@ python manage.py runserver
 ```
 
 ### Frontend
+
 1. Open the frontend folder.
 2. Install dependencies:
 
@@ -95,10 +99,12 @@ npm run dev
 ```
 
 ## Future Enhancements
+
 - Online payment integration
 - Email and SMS booking notifications
 - Detailed reports and charts
 - Online deployment
 
 ## Repository
+
 [ApnaEvents – GitHub](https://github.com/Ppatole21/Apna-Events)
